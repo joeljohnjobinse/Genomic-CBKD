@@ -1,0 +1,35 @@
+data:
+  path: data/processed/dataset.parquet
+
+training:
+  epochs: 30
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.00001
+
+seeds: [0, 1, 2, 3, 4]
+
+compression_presets: ["2x", "4x", "8x", "16x"]
+
+methods:
+  - compressed_baseline
+  - weighted_baseline
+  - standard_kd
+  - cbkd
+  - rarity_cbkd
+  - ltkd
+
+# CBKD / rarity-aware hyperparameters (sweep these in ablations)
+distillation:
+  alpha: 0.5
+  temperature: 4.0
+  beta_effective_number: 0.999   # Cui et al. class-balance beta
+  rarity_af_ref: 0.0001
+  rarity_gamma: 0.3
+  rarity_w_max: 5.0
+
+rarity_bins:
+  common: [0.01, .inf]
+  rare: [0.001, 0.01]
+  very_rare: [0.0001, 0.001]
+  ultra_rare: [0.0, 0.0001]
